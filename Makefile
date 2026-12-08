@@ -12,10 +12,10 @@ endif
 
 ifeq ($(strip $(DESTDIR)),)
 INSTALLBASE = $(XDG_DATA_HOME)/gnome-shell/extensions
-SCRIPTS_BASE = $(XDG_DATA_HOME)/gnome-mosaic/scripts
+SCRIPTS_BASE = $(XDG_DATA_HOME)/remy-tiling/scripts
 else
 INSTALLBASE = $(DESTDIR)/usr/share/gnome-shell/extensions
-SCRIPTS_BASE = $(DESTDIR)/usr/lib/gnome-mosaic/scripts
+SCRIPTS_BASE = $(DESTDIR)/usr/lib/remy-tiling/scripts
 endif
 INSTALLNAME = $(UUID)
 
@@ -108,11 +108,6 @@ else
 	fi
 	sleep 3
 endif
-
-update-repository:
-	git fetch origin
-	git reset --hard origin/master
-	git clean -fd
 
 zip-file: all
 	rm -f _build/schemas/gschemas.compiled

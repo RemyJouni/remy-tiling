@@ -1,7 +1,7 @@
 import Gio from 'gi://Gio';
 
 const IFACE: string = `<node>
-  <interface name="org.gnome.Shell.Extensions.Mosaic">
+  <interface name="dev.remyjouni.RemyTiling">
     <method name="FocusLeft"/>
     <method name="FocusRight"/>
     <method name="FocusUp"/>
@@ -38,7 +38,7 @@ export class Service {
         this.dbus = Gio.DBusExportedObject.wrapJSObject(IFACE, this);
 
         const onBusAcquired = (conn: any) => {
-            this.dbus.export(conn, '/org/gnome/Shell/Extensions/Mosaic');
+            this.dbus.export(conn, '/dev.remyjouni.RemyTiling');
         };
 
         function onNameAcquired() {}
@@ -47,7 +47,7 @@ export class Service {
 
         this.id = Gio.bus_own_name(
             Gio.BusType.SESSION,
-            'org.gnome.Shell.Extensions.Mosaic',
+            'dev.remyjouni.RemyTiling',
             Gio.BusNameOwnerFlags.NONE,
             onBusAcquired,
             onNameAcquired,

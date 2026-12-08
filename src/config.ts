@@ -1,7 +1,7 @@
 import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
-const CONF_DIR: string = GLib.get_user_config_dir() + '/gnome-mosaic';
+const CONF_DIR: string = GLib.get_user_config_dir() + '/remy-tiling';
 export const WM_CLASS_ID = 'remy-tiling-exceptions';
 export var CONF_FILE: string = CONF_DIR + '/config.json';
 
@@ -281,14 +281,14 @@ export class Config {
                 if (!dir.query_exists(null) && !dir.make_directory(null)) {
                     return {
                         tag: 1,
-                        why: 'failed to create gnome-mosaic config directory',
+                        why: 'failed to create remy-tiling config directory',
                     };
                 }
 
                 const example = new Config();
                 example.float.push({
-                    class: 'gnome-mosaic-example',
-                    title: 'gnome-mosaic-example',
+                    class: 'remy-tiling-example',
+                    title: 'remy-tiling-example',
                 });
 
                 conf.create(Gio.FileCreateFlags.NONE, null).write_all(
@@ -312,7 +312,7 @@ export class Config {
 
             return {tag: 0, value: new TextDecoder().decode(buffer)};
         } catch (why) {
-            return {tag: 1, why: `failed to read gnome-mosaic config: ${why}`};
+            return {tag: 1, why: `failed to read remy-tiling config: ${why}`};
         }
     }
 

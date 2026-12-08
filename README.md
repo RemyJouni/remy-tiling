@@ -5,7 +5,7 @@
 </div>
 <div align="right">
   <img src="https://img.shields.io/badge/GNOME-45--51-e66100?style=for-the-badge&logo=gnome&logoColor=white"/>
-  <img src="https://img.shields.io/github/license/jardon/gnome-mosaic?style=for-the-badge&color=2ec27e"/>
+  <img src="https://img.shields.io/github/license/RemyJouni/remy-tiling?style=for-the-badge&color=2ec27e"/>
 </div>
 
 <h1 align="center">
@@ -21,7 +21,7 @@ Originally forked from [pop-shell](https://github.com/pop-os/shell), Mosaic is a
 
 With pop-shell as a starting point, this project is intended to implement mosaic-style window management as defined in GNOME's [Rethinking Window Management blog post](https://blogs.gnome.org/tbernard/2023/07/26/rethinking-window-management/). These changes are not yet implemented, but are being actively developed.
 
-[![](./screenshot.png)](https://raw.githubusercontent.com/jardon/gnome-mosaic/main/screenshot.png)
+[![](./screenshot.png)](https://raw.githubusercontent.com/RemyJouni/remy-tiling/main/screenshot.png)
 
 ## Installation
 
@@ -170,6 +170,4 @@ Any contribution intentionally submitted for inclusion in the work by you shall 
 
 ## Translations
 
-Translations can be submitted via [Weblate](https://hosted.weblate.org/engage/gnome-mosaic/).
-
-<a href="https://hosted.weblate.org/engage/gnome-mosaic/"><img src="https://hosted.weblate.org/widget/gnome-mosaic/svg-badge.svg" alt="Translation status"></a>
+Translations live in `po/` in this repository. They were originally contributed to Mosaic via its [Weblate project](https://hosted.weblate.org/engage/gnome-mosaic/); new translations for Remy Tiling are edited directly in `po/`.
