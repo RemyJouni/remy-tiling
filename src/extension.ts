@@ -607,6 +607,11 @@ export class Ext extends Ecs.System<ExtEvent> {
     }
 
     connect_window(win: Window.ShellWindow) {
+        // Windows can become tilable after creation (e.g. a floating
+        // exception toggled to tiling), so this may be called more than
+        // once. Never connect the same window's handlers twice.
+        if (this.size_signals.contains(win.entity)) return;
+
         const size_event = () => {
             const old = this.size_requests.get(win.meta);
 
@@ -1874,7 +1879,7 @@ export class Ext extends Ecs.System<ExtEvent> {
 
                 win.was_attached_to = [attached, attachment];
                 this.auto_tiler.detach_window(this, win.entity);
-            } else if (!this.contains_tag(win.entity, Tags.Floating)) {
+            } else if (win.is_tilable(this)) {
                 if (win.was_attached_to) {
                     const [entity, attachment] = win.was_attached_to;
                     delete win.was_attached_to;

@@ -199,6 +199,10 @@ export class AutoTiler {
      */
     auto_tile(ext: Ext, win: ShellWindow, ignore_focus: boolean = false) {
         this.remember_float_rect(win, false);
+        // Windows that were not tilable when created (floating exceptions,
+        // windows that started floating) never had their minimize/size
+        // handlers connected; make sure they are now that they're tiled.
+        ext.connect_window(win);
         const result = this.fetch_mode(ext, win, ignore_focus);
         this.detach_window(ext, win.entity);
         if (result.kind == ERR) {
