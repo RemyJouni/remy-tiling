@@ -36,7 +36,7 @@ MO_FILES = $(patsubst po/%.po, _build/locale/%/LC_MESSAGES/$(UUID).mo, $(PO_FILE
 
 $(info UUID is "$(UUID)")
 
-.PHONY: all clean install zip-file
+.PHONY: all clean install zip-file setup deps enable-ext my-gnome-shortcuts install-config translations
 
 sources = src/*.ts *.css
 
@@ -54,8 +54,14 @@ compile: $(sources) clean
 	./node_modules/.bin/tsc --build --force
 	cp -r metadata.json icons *.css schemas _build
 
-# Main build target for translations
-translations: $(MO_FILES)
+# Main build target for translations (skipped if gettext isn't installed;
+# the extension then runs in English)
+translations:
+	@if command -v msgfmt >/dev/null 2>&1; then \
+		$(MAKE) --no-print-directory $(MO_FILES); \
+	else \
+		echo "msgfmt not found (install gettext): skipping translations"; \
+	fi
 
 # Rule to compile a single .po file into a .mo file
 _build/locale/%/LC_MESSAGES/$(UUID).mo: po/%.po
@@ -67,7 +73,7 @@ clean-translations:
 	rm -rf _build/locale
 
 # Rebuild, install, reconfigure local settings, restart shell, and listen to journalctl logs
-debug: depcheck compile translations install configure enable restart-shell listen
+debug: depcheck compile translations install enable restart-shell listen
 
 depcheck:
 	@echo depcheck
@@ -86,7 +92,23 @@ disable:
 listen:
 	journalctl -o cat -n 0 -f "$$(which gnome-shell)" | grep -v warning
 
-local-install: depcheck compile translations compile-schemas install configure restart-shell enable
+# One-command setup on a new machine: build, install, seed config, enable, and
+# apply personal GNOME shortcuts. Never runs scripts/configure.sh.
+setup: deps compile translations compile-schemas install install-config enable-ext my-gnome-shortcuts
+	@echo
+	@echo "Remy Tiling installed. Log out and back in to load it."
+
+deps:
+	@if [ ! -x node_modules/.bin/tsc ]; then npm ci; fi
+
+enable-ext:
+	sh scripts/enable.sh "$(UUID)"
+
+my-gnome-shortcuts:
+	sh scripts/my-gnome-shortcuts.sh
+
+# Kept for muscle memory; same as setup (no longer rewrites GNOME shortcuts)
+local-install: setup
 
 install: install-icon install-shortcut
 	rm -rf $(INSTALLBASE)/$(INSTALLNAME)
@@ -127,7 +149,7 @@ zip-file: all
 	rm -f _build/schemas/gschemas.compiled
 	cd _build && zip -qr "../$(UUID)_$(VERSION).zip" .
 
-.NOTPARALLEL: debug local-install
+.NOTPARALLEL: debug local-install setup
 
 install-icon:
 	mkdir -p $(ICON_INSTALL_DIR)

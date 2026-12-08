@@ -25,16 +25,32 @@ With pop-shell as a starting point, this project is intended to implement mosaic
 
 ## Installation
 
-GNU Make and Node.js are also required to build the project. Run `npm install` once to fetch the pinned TypeScript compiler into `node_modules`.
+On a new machine (GNOME 45–51), install the build tools once:
 
-Proper functionality of the shell requires modifying GNOME's default keyboard shortcuts. For a local installation, run `make local-install`.
+```sh
+sudo apt install git make nodejs npm libglib2.0-bin gettext   # gettext is optional (translations)
+```
 
-Installing Mosaic from extensions.gnome.org does not modify those shortcuts. To apply Mosaic's shortcut configuration without reinstalling the extension, clone this repository and run `make configure` from the repository directory as your normal user.
+Then:
 
-If you want to uninstall the extension, you may invoke `make uninstall`, and then open the "Keyboard Shortcuts" panel in GNOME Settings to select the "Reset All.." button in the header bar.
+```sh
+git clone https://github.com/RemyJouni/remy-tiling.git
+cd remy-tiling
+make setup
+```
 
-> [!Important]
-> If you are packaging for your Linux distribution, many features in Mosaic will not work out of the box because they require changes to GNOME's default keyboard shortcuts. A local install is necessary if you aren't packaging your GNOME session with these default keyboard shortcuts unset or changed.
+and log out and back in (required on Wayland). `make setup`:
+
+- builds the extension and installs it to `~/.local/share/gnome-shell/extensions/hello@remyjouni.dev`
+- copies the default floating exceptions (`config/config.json`) to `~/.config/remy-tiling/config.json`, unless one already exists
+- enables Remy Tiling and disables Mosaic (`gnome-mosaic@jardon.github.com`) if installed
+- applies the personal GNOME shortcuts in `scripts/my-gnome-shortcuts.sh` (Super+F maximize, Super+G minimize, Shift+Super+S screenshot, …) and changes no other GNOME shortcut
+
+Extension settings come from the schema defaults (auto-tiling on, toggle floating on Super+T). To update later: `git pull && make setup`, then log out and back in.
+
+`make install` alone only copies the built extension and touches no settings. `make configure` / `scripts/configure.sh` is inherited from Mosaic and **rewrites many GNOME shortcuts**; it is not run by any install target.
+
+To uninstall, run `make uninstall`.
 
 ## Shared Features
 
