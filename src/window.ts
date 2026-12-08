@@ -82,6 +82,8 @@ export class ShellWindow {
     activate_after_move: boolean = false;
     ignore_detach: boolean = false;
     was_attached_to?: [Entity, boolean | number];
+    /** Frame rect from before the window was last tiled; restored when floated. */
+    float_rect?: Rectangular;
     destroying: boolean = false;
 
     /** Contains SourceID of an active hint operation. */
@@ -174,6 +176,7 @@ export class ShellWindow {
             activate_after_move: this.activate_after_move,
             ignore_detach: this.ignore_detach,
             was_attached_to: this.was_attached_to,
+            float_rect: this.float_rect,
             destroying: this.destroying,
             reassignment: this.reassignment,
             smart_gapped: this.smart_gapped,
@@ -193,6 +196,7 @@ export class ShellWindow {
         win.grab = data.grab;
         win.activate_after_move = data.activate_after_move;
         win.ignore_detach = data.ignore_detach;
+        win.float_rect = data.float_rect;
         win.destroying = data.destroying;
         win.reassignment = data.reassignment;
         win.smart_gapped = data.smart_gapped;

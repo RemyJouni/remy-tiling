@@ -1,3 +1,5 @@
+import Meta from 'gi://Meta';
+
 import * as ecs from './ecs.js';
 import * as lib from './lib.js';
 import * as log from './log.js';
@@ -196,6 +198,7 @@ export class AutoTiler {
      * - Then tries to tile onto a monitor
      */
     auto_tile(ext: Ext, win: ShellWindow, ignore_focus: boolean = false) {
+        this.remember_float_rect(win, false);
         const result = this.fetch_mode(ext, win, ignore_focus);
         this.detach_window(ext, win.entity);
         if (result.kind == ERR) {
@@ -501,25 +504,82 @@ export class AutoTiler {
                 const fork_entity = this.attached.get(focused.entity);
                 if (fork_entity) {
                     this.detach_window(ext, focused.entity);
+                    this.restore_float_size(ext, focused);
                 }
             } else {
                 ext.add_tag(focused.entity, Tags.ForceTile);
+                this.remember_float_rect(focused, true);
                 this.auto_tile(ext, focused, false);
             }
         } else {
             if (ext.contains_tag(focused.entity, Tags.Floating)) {
                 ext.delete_tag(focused.entity, Tags.Floating);
+                this.remember_float_rect(focused, true);
                 this.auto_tile(ext, focused, false);
             } else {
                 const fork_entity = this.attached.get(focused.entity);
                 if (fork_entity) {
                     this.detach_window(ext, focused.entity);
                     ext.add_tag(focused.entity, Tags.Floating);
+                    this.restore_float_size(ext, focused);
                 }
             }
         }
 
         ext.register_fn(() => focused.activate(ext, true));
+    }
+
+    /** Record the window's current (untiled) frame rect so that it can be
+     * restored when the window is later floated. Does nothing if the window is
+     * already tiled, or is maximized / fullscreen. Unless `overwrite` is set,
+     * an existing record is kept. */
+    private remember_float_rect(win: ShellWindow, overwrite: boolean) {
+        if (!overwrite && win.float_rect) return;
+        if (this.attached.contains(win.entity)) return;
+        if (win.is_maximized() || win.meta.is_fullscreen()) return;
+
+        const {x, y, width, height} = win.meta.get_frame_rect();
+        win.float_rect = {x, y, width, height};
+    }
+
+    /** Resize a window that has just been floated to its pre-tiling size if
+     * known (otherwise 60% of the work area), centred on its monitor. */
+    private restore_float_size(ext: Ext, win: ShellWindow) {
+        const MIN_SIZE = 100;
+        const FALLBACK_RATIO = 0.6;
+
+        const work = ext.monitor_work_area(win.meta.get_monitor());
+        const prev = win.float_rect;
+
+        let width: number, height: number;
+        if (prev && prev.width >= MIN_SIZE && prev.height >= MIN_SIZE) {
+            width = Math.min(prev.width, work.width);
+            height = Math.min(prev.height, work.height);
+        } else {
+            width = Math.round(work.width * FALLBACK_RATIO);
+            height = Math.round(work.height * FALLBACK_RATIO);
+        }
+
+        const x = work.x + Math.round((work.width - width) / 2);
+        const y = work.y + Math.round((work.height - height) / 2);
+
+        // Deferred so it runs after the reflow queued by detach_window, and
+        // drops any tile movement still queued for this window.
+        ext.register_fn(() => {
+            if (!win.actor_exists()) return;
+            if (!ext.contains_tag(win.entity, Tags.Floating) &&
+                this.attached.contains(win.entity)) return;
+
+            ext.movements.remove(win.entity);
+
+            if (win.is_maximized()) {
+                win.meta.set_unmaximize_flags
+                    ? win.meta.set_unmaximize_flags(Meta.MaximizeFlags.BOTH)
+                    : win.meta.unmaximize(Meta.MaximizeFlags.BOTH);
+            }
+
+            win.meta.move_resize_frame(true, x, y, width, height);
+        });
     }
 
     toggle_orientation(ext: Ext, window: ShellWindow) {
