@@ -44,7 +44,7 @@ and log out and back in (required on Wayland). `make setup`:
 - builds the extension and installs it to `~/.local/share/gnome-shell/extensions/hello@remyjouni.dev`
 - copies the default floating exceptions (`config/config.json`) to `~/.config/remy-tiling/config.json`, unless one already exists
 - enables Remy Tiling and disables Mosaic (`gnome-mosaic@jardon.github.com`) if installed
-- applies the personal GNOME shortcuts in `scripts/my-gnome-shortcuts.sh` (Super+F maximize, Super+G minimize, Shift+Super+S screenshot, …) and changes no other GNOME shortcut
+- applies the personal GNOME shortcuts in `scripts/my-gnome-shortcuts.sh` (Super+F maximize, Super+G minimize, Shift+Super+S Gradia area capture if the Gradia flatpak is installed, …) and changes no other GNOME shortcut
 
 Extension settings come from the schema defaults (auto-tiling on, toggle floating on Super+T). To update later: `git pull && make setup`, then log out and back in.
 
