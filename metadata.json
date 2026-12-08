@@ -4,7 +4,7 @@
     "version": "main",
     "version-name": "main",
     "uuid": "hello@remyjouni.dev",
-    "url": "https://github.com/jardon/gnome-mosaic",
+    "url": "https://github.com/RemyJouni/remy-tiling",
     "settings-schema": "org.gnome.shell.extensions.remy-tiling",
     "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
     "gettext-domain": "hello@remyjouni.dev"

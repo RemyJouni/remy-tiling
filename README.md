@@ -1,6 +1,6 @@
 <div align="right">
   <a href="https://extensions.gnome.org/extension/8502/mosaic/">
-      <img src="https://img.shields.io/badge/Install%20from-extensions.gnome.org-1c71d8?style=for-the-badge&logo=Gnome&logoColor=white"/>
+      <img src="https://img.shields.io/badge/Upstream%20Mosaic%20on-extensions.gnome.org-1c71d8?style=for-the-badge&logo=Gnome&logoColor=white"/>
   </a>
 </div>
 <div align="right">
@@ -11,7 +11,7 @@
 <h1 align="center">
   <img src="icons/mosaic-logo.svg" alt="Mosaic" width="192" height="192"/>
   <br>
-  Mosaic
+  Remy Tiling
 </h1>
 
 > [!Note]
@@ -148,6 +148,17 @@ Please install the following as dependencies when developing:
 - `npm install` to install the TypeScript version pinned in `package.json`
 
 While working on the shell, you can recompile, reconfigure, reinstall, and restart GNOME Shell with logging with `make debug`. Note that this only works reliably in X11 sessions, since Wayland will exit to the login screen on restarting the shell.
+
+## Credits
+
+Remy Tiling stands entirely on the work of others. All credit for the tiling engine and the bulk of this codebase goes to the upstream projects and their contributors:
+
+- **[Mosaic](https://github.com/jardon/gnome-mosaic)** by Jarred Wilson ([@jardon](https://github.com/jardon)) and contributors, the direct upstream of this fork.
+- **[Pop Shell](https://github.com/pop-os/shell)** by [System76](https://system76.com) and contributors, including Michael Aaron Murphy, Jeremy Soller, Ian Douglas Scott and many others, which Mosaic was forked from.
+- The translators who contributed via [Weblate](https://hosted.weblate.org/engage/gnome-mosaic/) (credited in the headers of the files in `po/`).
+- The Mosaic logo in `icons/` comes from the Mosaic project.
+
+The full upstream git history is preserved in this repository, so every original commit keeps its author. Changes specific to this fork are the commits after `66ae6a8` (rebrand, minimize restore guard, floating-size restore). Like its upstreams, this project is licensed under the GNU GPLv3.
 
 ## License
 
