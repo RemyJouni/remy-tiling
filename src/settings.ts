@@ -53,7 +53,7 @@ function settings_new_schema(schema: string): Settings {
         throw new Error(
             'Schema ' +
                 schema +
-                ' could not be found for extension gnome-mosaic' +
+                ' could not be found for extension remy-tiling' +
                 '. Please check your installation.'
         );
     }
@@ -83,7 +83,7 @@ const SHOW_INDICATOR = 'show-indicator';
 
 export class ExtensionSettings {
     ext: Settings = settings_new_schema(
-        'org.gnome.shell.extensions.gnome-mosaic'
+        'org.gnome.shell.extensions.remy-tiling'
     );
     int: Settings | null = settings_new_id('org.gnome.desktop.interface');
     mutter: Settings | null = settings_new_id('org.gnome.mutter');

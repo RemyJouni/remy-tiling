@@ -1,0 +1,11 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Remy Tiling Exceptions
+Comment=Manage floating exceptions for Remy Tiling
+Exec=/usr/bin/gjs --module ~/.local/share/gnome-shell/extensions/hello\@remyjouni.dev/floating_exceptions/main.js
+Icon=dev.remyjouni.remy-tiling-exceptions
+Terminal=false
+Categories=Utility;
+StartupNotify=true
+NoDisplay=true

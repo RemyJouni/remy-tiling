@@ -14,7 +14,7 @@ let instance: App | null = null;
 const _ = Gettext.gettext;
 const SYS_EXEMPTION_TITLE = _('System Exceptions');
 const SYS_EXCEPTION_DESC = _('Updated based on validated user reports.');
-const APPLICATION_ID = 'com.github.jardon.gnome-mosaic-exceptions';
+const APPLICATION_ID = 'dev.remyjouni.remy-tiling-exceptions';
 
 interface SelectWindow {
     tag: 0;

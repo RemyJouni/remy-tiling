@@ -2,7 +2,7 @@ import GLib from 'gi://GLib';
 import Gio from 'gi://Gio';
 
 const CONF_DIR: string = GLib.get_user_config_dir() + '/gnome-mosaic';
-export const WM_CLASS_ID = 'gnome-mosaic-exceptions';
+export const WM_CLASS_ID = 'remy-tiling-exceptions';
 export var CONF_FILE: string = CONF_DIR + '/config.json';
 
 export interface FloatRule {

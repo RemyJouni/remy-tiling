@@ -14,6 +14,9 @@
   Mosaic
 </h1>
 
+> [!Note]
+> **Remy Tiling** (`hello@remyjouni.dev`) is a personal fork of [Mosaic](https://github.com/jardon/gnome-mosaic) by Jarred Wilson (`jardon`) and contributors, which is itself a fork of [Pop Shell](https://github.com/pop-os/shell) by System76. It is modified from the original and distributed under the same GNU GPLv3 license. Its GSettings schema is `org.gnome.shell.extensions.remy-tiling`, so it can be installed alongside Mosaic (enable only one at a time).
+
 Originally forked from [pop-shell](https://github.com/pop-os/shell), Mosaic is a keyboard-driven layer for GNOME Shell that was which allows for quick and sensible navigation and management of windows. It is an opinionated GNOME extension that aims for simple and intuitive window management as well as minimal configuration and sane defaults.
 
 With pop-shell as a starting point, this project is intended to implement mosaic-style window management as defined in GNOME's [Rethinking Window Management blog post](https://blogs.gnome.org/tbernard/2023/07/26/rethinking-window-management/). These changes are not yet implemented, but are being actively developed.

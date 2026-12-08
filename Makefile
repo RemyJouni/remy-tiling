@@ -21,7 +21,7 @@ INSTALLNAME = $(UUID)
 
 PROJECTS = floating_exceptions
 
-ICON_NAME = com.github.jardon.gnome-mosaic-exceptions
+ICON_NAME = dev.remyjouni.remy-tiling-exceptions
 ICON_SRC = icons/mosaic-logo.svg
 ICON_SIZE = scalable
 ICON_INSTALL_DIR = $(XDG_DATA_HOME)/icons/hicolor/$(ICON_SIZE)/apps
@@ -78,10 +78,10 @@ depcheck:
 	fi
 
 enable:
-	gnome-extensions enable "gnome-mosaic@jardon.github.com"
+	gnome-extensions enable "hello@remyjouni.dev"
 
 disable:
-	gnome-extensions disable "gnome-mosaic@jardon.github.com"
+	gnome-extensions disable "hello@remyjouni.dev"
 
 listen:
 	journalctl -o cat -n 0 -f "$$(which gnome-shell)" | grep -v warning

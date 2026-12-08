@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schemalist gettext-domain="gnome-mosaic">
-    <schema id="org.gnome.shell.extensions.gnome-mosaic" path="/org/gnome/shell/extensions/gnome-mosaic/">
+<schemalist gettext-domain="hello@remyjouni.dev">
+    <schema id="org.gnome.shell.extensions.remy-tiling" path="/org/gnome/shell/extensions/remy-tiling/">
         <!-- Appearance Options -->
         <key type="b" name="active-hint">
             <default>false</default>
@@ -131,7 +131,7 @@
         </key>
 
         <key type="as" name="toggle-floating">
-            <default><![CDATA[['<Super>g']]]></default>
+            <default><![CDATA[['<Super>t']]]></default>
             <summary>Toggles a window between floating and tiling</summary>
         </key>
 
