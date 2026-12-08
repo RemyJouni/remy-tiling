@@ -93,6 +93,20 @@ install: install-icon install-shortcut
 	mkdir -p $(INSTALLBASE)/$(INSTALLNAME) $(SCRIPTS_BASE)
 	cp -r _build/* $(INSTALLBASE)/$(INSTALLNAME)/
 
+# Seed the floating-exceptions config, never overwriting an existing one
+ifeq ($(XDG_CONFIG_HOME),)
+XDG_CONFIG_HOME = $(HOME)/.config
+endif
+CONFIG_DIR = $(XDG_CONFIG_HOME)/remy-tiling
+
+install-config:
+	@if [ -f "$(CONFIG_DIR)/config.json" ]; then \
+		echo "Keeping existing $(CONFIG_DIR)/config.json"; \
+	else \
+		mkdir -p "$(CONFIG_DIR)" && cp config/config.json "$(CONFIG_DIR)/config.json" && \
+		echo "Installed default floating exceptions to $(CONFIG_DIR)/config.json"; \
+	fi
+
 uninstall: uninstall-icon uninstall-shortcut
 	rm -rf $(INSTALLBASE)/$(INSTALLNAME)
 

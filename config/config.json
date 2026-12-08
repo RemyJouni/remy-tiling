@@ -1,0 +1,21 @@
+{
+  "float": [
+    {
+      "class": "FFPWA-01M248N71MAXB1DJBZHRMQDHQQ"
+    },
+    {
+      "class": "FFPWA-01KVDBNZ91PDCXRFVM20PNYHYD"
+    },
+    {
+      "class": "discord"
+    },
+    {
+      "class": "com.anthropic.Claude"
+    },
+    {
+      "class": "be.alexandervanhee.gradia"
+    }
+  ],
+  "skiptaskbarhidden": [],
+  "log_on_focus": false
+}

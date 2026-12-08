@@ -80,7 +80,7 @@
         </key>
 
         <key type="b" name="tile-by-default">
-            <default>false</default>
+            <default>true</default>
             <summary>Tile launched windows by default</summary>
         </key>
 
