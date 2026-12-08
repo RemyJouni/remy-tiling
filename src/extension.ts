@@ -1882,7 +1882,13 @@ export class Ext extends Ecs.System<ExtEvent> {
                     const tiler = this.auto_tiler;
 
                     const fork = tiler.forest.forks.get(entity);
-                    if (fork) {
+                    // Only reuse the old fork if it is still on the window's
+                    // current monitor and workspace.
+                    if (
+                        fork &&
+                        fork.monitor === win.meta.get_monitor() &&
+                        fork.workspace === win.workspace_id()
+                    ) {
                         if (typeof attachment === 'boolean') {
                             tiler.forest.attach_fork(
                                 this,
